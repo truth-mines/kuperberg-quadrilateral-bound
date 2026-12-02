@@ -1,0 +1,48 @@
+{
+  "title": "Explicit 141/100 Upper Bound for Kuperberg's Planar Quadrilateral Conjecture (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 proof that every planar convex body K in R^2 (compact, convex, with nonempty interior) is contained in a quadrilateral (convex hull of at most four points) of area at most (141 / 100) * Area(K) = 1.41 * Area(K). This improves the prior explicit global upper bound (1 - 2.6e-7) * sqrt(2) of Fodor and Grundbacher (Discrete Mathematics 349(7), 115087, 2026; arXiv:2506.05185) by a factor exceeding 11,400 in distance below sqrt(2). Verified in Lean 4 using only the three standard axioms (propext, Classical.choice, Quot.sound) and pure-kernel fixed-point affine arithmetic (decide +kernel, no native_decide, no sorry).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "convex geometry",
+    "discrete geometry",
+    "Kuperberg's quadrilateral conjecture",
+    "circumscribed quadrilateral",
+    "affine arithmetic",
+    "planar convex bodies"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.disc.2026.115087",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2506.05185",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.08168",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24575634",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/0025570x.1971.11976102",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
