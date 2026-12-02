@@ -36,7 +36,7 @@ To prove $\operatorname{Area}(Q) \le \frac{141}{100}\operatorname{Area}(K)$, we 
 
 ## 4. Corner quadrilateral $Q_{\mathrm{SW1}}$ and exact $y_E$-monotonicity (`CornerQuad.lean`)
 
-By swapping coordinates (`swapXY`) if needed, we assume $t := x_N - m_x \le y_E - m_y$. Consider the corner quadrilateral $Q_{\mathrm{SW1}}$ cut out by $X \ge a_1$, $Y \ge a_2$, the NE supporting line, and the SE supporting line (`corner_quad_area_and_contain`). Setting $A_1 := b_2 - 1$, $B_1 := 1 - x_N$, $A_2' := 1 + y_E$, $B_2 := b_1 - 1$, $P_1 := (b_2 - 1)(1 - a_1) + (1 - x_N)(1 - a_2) + d_1$, and $P_2' := (1 + y_E)(1 - a_1) - (b_1 - 1)(1 + a_2) + d_2$, its exact area is
+By swapping coordinates (`swapXY`) if needed, we assume $t := x_N - m_x \le y_E - m_y$. Consider the corner quadrilateral $Q_{\mathrm{SW1}}$ cut out by $X \ge a_1$, $Y \ge a_2$, the NE supporting line, and the SE supporting line (`corner_quad_area_and_contain`). Setting $A_1 := b_2 - 1$, $B_1 := 1 - x_N$, $A_2' := 1 + y_E$, $B_2 := b_1 - 1$, $P_1 := (b_2 - 1)(1 - a_1) + (1 - x_N)(1 - a_2) + d_1$, and $P_2' := (1 + y_E)(1 - a_1) + (b_1 - 1)(1 + a_2) + d_2$, its exact area is
 
 $$\operatorname{Area}(Q_{\mathrm{SW1}}) = \frac{B_2 A_2' P_1^2 + 2 A_2' B_1 P_1 P_2' - A_1 B_1 (P_2')^2}{2 A_2' B_1 (A_1 B_2 + A_2' B_1)}.$$
 
