@@ -177,9 +177,10 @@ review:
     No independent human peer review has been performed yet; Toru Tanaka supervised the workflow
     as responsible author and maintainer. Independent cross-vendor read-only audits checked
     statement fidelity, non-vacuity, certificate soundness, numerical claims, and citations
-    against Kuperberg (1983) and Fodor-Grundbacher (2026). The compared master theorem (and all
-    supporting theorems in KuperbergQuadrilateral/MainBound.lean) are checked by Lean 4.35.0 and
-    verified by Palomar Comparator.
+    against Kuperberg (1983) and Fodor-Grundbacher (2026). Palomar Comparator compares only
+    KuperbergQuadrilateral.kuperberg_quadrilateral_bound (as configured in comparator.json); Lean
+    4.35.0 checks both that theorem and the supporting theorems in
+    KuperbergQuadrilateral/MainBound.lean.
 alignment:
   namespace: KuperbergQuadrilateral
   statements:
