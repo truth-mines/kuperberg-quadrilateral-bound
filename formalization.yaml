@@ -4,141 +4,158 @@ project:
   name: >-
     Explicit 141/100 Upper Bound for Kuperberg's Planar Quadrilateral Conjecture
   description: >-
-    Lean 4.35.0 formalization proving that every planar convex body K in R^2 (compact, convex,
-    with nonempty interior) is contained in a quadrilateral (convex hull of at most four points)
-    of area at most (141 / 100) * Area(K) = 1.41 * Area(K). This improves the prior explicit
-    global upper bound (1 - 2.6e-7) * sqrt(2) of Fodor and Grundbacher (Discrete Mathematics
-    349(7), 115087, 2026; arXiv:2506.05185) by a factor exceeding 11,400 in distance below
-    sqrt(2). The proof develops exact 2D Lebesgue area formulas for polygons, establishes the
-    existence of a minimum-area circumscribed quadrilateral and the midpoint-parallelogram
-    normalization with the Cross Lemma, derives oriented bounding-box, coupled excess-triangle,
-    and four-trapezoid touchpoint inequalities, constructs an explicit corner quadrilateral with
-    exact algebraic yE-monotonicity, and closes the feasible 5D parameter domain via a pure-kernel
-    fixed-point integer affine arithmetic branch-and-bound certificate (1,188 leaves across 26
-    decide +kernel subtrees, scale B = 2^16). All 6 compared theorems use only the three standard
-    Lean axioms (propext, Classical.choice, Quot.sound) with no sorry and no native_decide.
+    Standalone Lean 4.35.0 formalization proving that every planar convex body K in R^2 (compact,
+    convex, with nonempty interior) is contained in a quadrilateral (convex hull of at most four
+    points) of area at most (141 / 100) * Area(K) = 1.41 * Area(K). This improves the prior
+    explicit global upper bound (1 - 2.6e-7) * sqrt(2) of Fodor and Grundbacher (Discrete
+    Mathematics 349(7), 115087, 2026; arXiv:2506.05185) by a factor exceeding 11,400 in distance
+    below sqrt(2). Stated directly over Mathlib with zero custom definitions, the single Palomar
+    Comparator-checked master theorem KuperbergQuadrilateral.kuperberg_quadrilateral_bound in
+    Challenge.lean establishes the 141 / 100 global bound on EuclideanSpace R (Fin 2); additional
+    supporting theorems (the coordinate-space R x R bound, strict numerical separation
+    141 / 100 < (1 - 26 / 10^8) * sqrt(2) from Fodor-Grundbacher, and existential/wrapper
+    corollaries) remain proved in KuperbergQuadrilateral/MainBound.lean. The proof develops exact
+    2D Lebesgue area formulas for polygons, establishes the existence of a minimum-area
+    circumscribed quadrilateral and the midpoint-parallelogram normalization with the Cross Lemma,
+    derives oriented bounding-box, coupled excess-triangle, and four-trapezoid touchpoint
+    inequalities, constructs an explicit corner quadrilateral with exact algebraic
+    yE-monotonicity, and closes the feasible 5D parameter domain via a pure-kernel fixed-point
+    integer affine arithmetic branch-and-bound certificate (1,188 leaves across 26 decide +kernel
+    subtrees, scale B = 2^16). Every proof uses only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound) with zero sorry outside Challenge.lean and zero native_decide.
     Kuperberg's conjectured sharp constant 3 / sqrt(5) remains open.
   authors:
-  - tomato414941
-  license: MIT
+    - Toru Tanaka
   responsible_maintainers:
-  - tomato414941
+    - Toru Tanaka
+  license: MIT
 classification:
   arxiv:
-  - math.MG
-  - math.CO
+    - math.MG
+    - math.CO
   msc2020:
-  - 52A10
-  - 52A38
-  - 52A40
-  - 52B60
+    - 52A10
+    - 52A38
+    - 52A40
+    - 52B60
 sources:
-- title: >-
-    Explicit 141/100 upper bound for Kuperberg's planar quadrilateral conjecture via
-    corner-quadrilateral monotonicity and kernel-checked affine arithmetic
-  type: original-proof
-  relationship: other
-  note: >-
-    Self-contained Lean 4.35.0 proof combining exact planar Lebesgue area formulas, affine
-    normalization to [-1, 1]^2 (building on the midpoint-parallelogram and bounding-box reduction
-    framework of Ismailescu and Fodor-Grundbacher), coupled NE/SE excess bounds along Y = yE,
-    four-trapezoid touchpoint bounds, exact algebraic yE-monotonicity of the corner quadrilateral
-    Q_SW1, and a pure-kernel fixed-point integer affine arithmetic certificate (IAF5, scale
-    B = 2^16, 1,188 leaves split across 26 decide +kernel subtrees). Prior-art checks on
-    2026-12-02 across arXiv, Crossref, and Zenodo found Fodor-Grundbacher (2026,
-    (1 - 2.6e-7) * sqrt(2)), Vigh (arXiv:2610.08168, October 2026, polygonal chord conjecture),
-    and Schubr (10.5281/zenodo.24575634 / 10.5281/zenodo.24575635, November 2026, local stability
-    near affine-regular pentagons and restricted hexagon classes), with no global upper bound
-    beating 141/100; global novelty beyond searched indexed sources as of 2026-12-02 is not
-    claimed.
-- title: On the minimal area of quadrangles circumscribed about planar convex bodies
-  authors:
-  - Ferenc Fodor
-  - Florian Grundbacher
-  id: https://doi.org/10.1016/j.disc.2026.115087
-  type: paper
-  location: Theorem 1.1 and Section 2 (arXiv:2506.05185; Discrete Mathematics 349(7), 115087, 2026)
-  relationship: background
-  note: >-
-    Proves the first explicit global upper bound below sqrt(2), namely (1 - 2.6e-7) * sqrt(2),
-    for the minimum area of a quadrangle (convex polygon with at most four sides) circumscribed
-    about a planar convex body, and reviews the midpoint-parallelogram normalization and
-    Ismailescu's bounding-box proof of the sqrt(2) bound.
-- title: On minimum area quadrilaterals and triangles circumscribed about convex plane regions
-  authors:
-  - Wlodzimierz Kuperberg
-  id: https://www.e-periodica.ch/digbib/view?pid=edm-001:1983:38::217
-  type: paper
-  location: Elemente der Mathematik 38 (1983), pp. 57-61
-  relationship: background
-  note: >-
-    Proves the non-explicit strict upper bound c_4 < sqrt(2) and formulates Kuperberg's
-    quadrilateral conjecture c_4 = 3 / sqrt(5), attained by affine-regular pentagons.
-- title: Geometric Extremum Problems
-  authors:
-  - G. D. Chakerian
-  - L. H. Lange
-  id: https://doi.org/10.1080/0025570x.1971.11976102
-  type: paper
-  location: Mathematics Magazine 44(2) (1971), pp. 57-69
-  relationship: background
-  note: Establishes the classical upper bound sqrt(2) for circumscribed quadrilaterals.
-- title: A note on Kuperberg's quadrilateral conjecture
-  authors:
-  - Viktor Vigh
-  id: https://arxiv.org/abs/2610.08168
-  type: paper
-  location: Section 1 (October 2026)
-  relationship: background
-  note: >-
-    Cites Fodor and Grundbacher's bound as the first explicit global improvement below sqrt(2),
-    proposes a stronger polygonal chord conjecture, and verifies the sqrt(2) bound for chord
-    quadrilaterals.
-- title: >-
-    A strict local maximum for Kuperberg's quadrilateral ratio and chord quadrilaterals for
-    hexagons
-  authors:
-  - Scott Schubr
-  id: https://doi.org/10.5281/zenodo.24575634
-  type: paper
-  location: Version 1 (DOI 10.5281/zenodo.24575635, November 2026)
-  relationship: background
-  note: >-
-    Proves strict local maximality and linear stability near affine-regular pentagons and chord
-    quadrilateral bounds for restricted hexagon classes, leaving the global upper bound
-    unchanged.
+  - title: >-
+      Explicit 141/100 upper bound for Kuperberg's planar quadrilateral conjecture via
+      corner-quadrilateral monotonicity and kernel-checked affine arithmetic
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 proof combining exact planar Lebesgue area formulas, affine
+      normalization to [-1, 1]^2 (building on the midpoint-parallelogram and bounding-box reduction
+      framework of Ismailescu and Fodor-Grundbacher), coupled NE/SE excess bounds along Y = yE,
+      four-trapezoid touchpoint bounds, exact algebraic yE-monotonicity of the corner quadrilateral
+      Q_SW1, and a pure-kernel fixed-point integer affine arithmetic certificate (IAF5, scale
+      B = 2^16, 1,188 leaves split across 26 decide +kernel subtrees). Prior-art checks on
+      2026-12-02 across arXiv, Crossref, and Zenodo found Fodor-Grundbacher (2026,
+      (1 - 2.6e-7) * sqrt(2)), Vigh (arXiv:2610.08168, October 2026, polygonal chord conjecture),
+      and Schubr (10.5281/zenodo.24575634 / 10.5281/zenodo.24575635, November 2026, local stability
+      near affine-regular pentagons and restricted hexagon classes), with no global upper bound
+      beating 141/100; global novelty beyond searched indexed sources as of 2026-12-02 is not
+      claimed.
+  - title: On the minimal area of quadrangles circumscribed about planar convex bodies
+    authors:
+      - Ferenc Fodor
+      - Florian Grundbacher
+    id: https://doi.org/10.1016/j.disc.2026.115087
+    type: paper
+    location: Theorem 1.1 and Section 2 (arXiv:2506.05185; Discrete Mathematics 349(7), 115087, 2026)
+    relationship: background
+    note: >-
+      Proves the first explicit global upper bound below sqrt(2), namely (1 - 2.6e-7) * sqrt(2),
+      for the minimum area of a quadrangle (convex polygon with at most four sides) circumscribed
+      about a planar convex body, and reviews the midpoint-parallelogram normalization and
+      Ismailescu's bounding-box proof of the sqrt(2) bound.
+  - title: On minimum area quadrilaterals and triangles circumscribed about convex plane regions
+    authors:
+      - Wlodzimierz Kuperberg
+    id: https://www.e-periodica.ch/digbib/view?pid=edm-001:1983:38::217
+    type: paper
+    location: Elemente der Mathematik 38 (1983), pp. 57-61
+    relationship: background
+    note: >-
+      Proves the non-explicit strict upper bound c_4 < sqrt(2) and formulates Kuperberg's
+      quadrilateral conjecture c_4 = 3 / sqrt(5), attained by affine-regular pentagons.
+  - title: Geometric Extremum Problems
+    authors:
+      - G. D. Chakerian
+      - L. H. Lange
+    id: https://doi.org/10.1080/0025570x.1971.11976102
+    type: paper
+    location: Mathematics Magazine 44(2) (1971), pp. 57-69
+    relationship: background
+    note: Establishes the classical upper bound sqrt(2) for circumscribed quadrilaterals.
+  - title: A note on Kuperberg's quadrilateral conjecture
+    authors:
+      - Viktor Vigh
+    id: https://arxiv.org/abs/2610.08168
+    type: paper
+    location: Section 1 (October 2026)
+    relationship: background
+    note: >-
+      Cites Fodor and Grundbacher's bound as the first explicit global improvement below sqrt(2),
+      proposes a stronger polygonal chord conjecture, and verifies the sqrt(2) bound for chord
+      quadrilaterals.
+  - title: >-
+      A strict local maximum for Kuperberg's quadrilateral ratio and chord quadrilaterals for
+      hexagons
+    authors:
+      - Scott Schubr
+    id: https://doi.org/10.5281/zenodo.24575634
+    type: paper
+    location: Version 1 (DOI 10.5281/zenodo.24575635, November 2026)
+    relationship: background
+    note: >-
+      Proves strict local maximality and linear stability near affine-regular pentagons and chord
+      quadrilateral bounds for restricted hexagon classes, leaving the global upper bound
+      unchanged.
 related_formalizations:
-- id: https://github.com/tomato414941/truth-mines/tree/f1e60df897d3520c0d4535048f445050a967f5e0/TruthMines/KuperbergQuadrilateral
-  relationship: adapts
-  note: >-
-    Initial Lean 4.33.1 formalization in the truth-mines repository (landed at commit
-    f1e60df897d3520c0d4535048f445050a967f5e0) from which this standalone Lean 4.35.0
-    module-system package was extracted and adapted for Palomar Comparator verification.
+  - id: https://github.com/tomato414941/truth-mines/tree/f1e60df897d3520c0d4535048f445050a967f5e0/TruthMines/KuperbergQuadrilateral
+    relationship: adapts
+    note: >-
+      Initial Lean 4.33.1 formalization in the truth-mines repository (landed at commit
+      f1e60df897d3520c0d4535048f445050a967f5e0) from which this standalone Lean 4.35.0
+      module-system package was extracted and adapted for Palomar Comparator verification.
 status:
   scope: >-
-    Complete sorry-free Lean 4.35.0 formalization of all 6 compared theorems in Challenge.lean
-    using only standard axioms [propext, Classical.choice, Quot.sound]. Proves the explicit
-    global upper bound 141 / 100 = 1.41 for every planar convex body in R^2 (both on
-    EuclideanSpace R (Fin 2) and on R x R) and its strict numerical separation from Fodor and
-    Grundbacher's (2026) constant (1 - 2.6e-7) * sqrt(2). Kuperberg's conjectured sharp constant
-    3 / sqrt(5) remains open.
+    Complete sorry-free Lean 4.35.0 formalization of the single Palomar Comparator-checked master
+    theorem KuperbergQuadrilateral.kuperberg_quadrilateral_bound in Challenge.lean (along with
+    supporting R x R, strict Fodor-Grundbacher separation, and wrapper theorems in
+    KuperbergQuadrilateral/MainBound.lean) using only standard axioms [propext, Classical.choice,
+    Quot.sound], zero native_decide, and zero sorry outside Challenge.lean. Proves the explicit
+    global upper bound 141 / 100 = 1.41 for every planar convex body in R^2; Kuperberg's
+    conjectured sharp constant 3 / sqrt(5) remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
-  - propext
-  - Classical.choice
-  - Quot.sound
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "KuperbergQuadrilateral.kuperberg_quadrilateral_bound"
+      file: "KuperbergQuadrilateral/MainBound.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
 automation:
   methods:
-  - method: agent
-    tool_setup: >-
-      AI-assisted proof construction, Lean 4 formalization, cross-vendor automated audits, and
-      port to standalone Lean 4.35.0 module syntax under human supervision.
+    - method: agent
+      tool_setup: >-
+        AI-assisted proof construction, Lean 4 formalization, cross-vendor automated audits, and
+        port to standalone Lean 4.35.0 module syntax under human supervision by Toru Tanaka.
   notes: >-
     Initial proof development, Lean 4 formalization, and automated read-only cross-vendor audits
-    were carried out under supervision of tomato414941 (upstream snapshot
+    were carried out under supervision by Toru Tanaka (upstream snapshot
     f1e60df897d3520c0d4535048f445050a967f5e0), then extracted and ported to standalone Lean
-    4.35.0 module syntax for Palomar Comparator verification.
+    4.35.0 module syntax for Palomar Comparator verification. Every proof obligation is checked
+    mechanically by the Lean 4.35.0 kernel with zero native_decide.
 fidelity:
   divergences: >-
     A circumscribed quadrilateral is represented as convexHull R {v1, v2, v3, v4}, matching the
@@ -146,55 +163,36 @@ fidelity:
     four sides (triangles appear as degenerate quadrilaterals when K itself is a triangle, in
     which case volume Q = volume K <= (141 / 100) * volume K). The area comparison uses
     MeasureTheory.volume on EuclideanSpace R (Fin 2) (proved equal to product Lebesgue measure
-    on R x R via the measure-preserving equivalence euc2EquivProd) and ENNReal.ofReal on exact
-    rational constants 141 / 100 and 26 / 10^8. Every compact convex set with nonempty interior
-    has 0 < volume K < top, so the inequality is never vacuous.
+    on R x R via the measure-preserving equivalence euc2EquivProd) and ENNReal.ofReal on the
+    exact rational constant 141 / 100 (with the strict numerical separation
+    141 / 100 < (1 - 26 / 10^8) * sqrt(2) from Fodor and Grundbacher's constant also proved in
+    KuperbergQuadrilateral/MainBound.lean). Every compact convex set with nonempty interior has
+    0 < volume K < top, so the inequality is never vacuous.
 review:
   status: agent-reviewed
   reviewers:
-  - Automated cross-vendor mathematical fidelity and Lean hygiene audit
-  - Standalone packaging, axiom, and Palomar Comparator verification
+    - "Automated cross-vendor mathematical fidelity and Lean hygiene audit"
+    - "Standalone packaging, axiom, and Palomar Comparator verification"
   notes: >-
-    No independent human peer review has been performed yet; tomato414941 supervised the workflow
+    No independent human peer review has been performed yet; Toru Tanaka supervised the workflow
     as responsible author and maintainer. Independent cross-vendor read-only audits checked
     statement fidelity, non-vacuity, certificate soundness, numerical claims, and citations
-    against Kuperberg (1983) and Fodor-Grundbacher (2026). All 6 compared theorems are checked by
-    Lean 4.35.0 and verified by Palomar Comparator.
+    against Kuperberg (1983) and Fodor-Grundbacher (2026). The compared master theorem (and all
+    supporting theorems in KuperbergQuadrilateral/MainBound.lean) are checked by Lean 4.35.0 and
+    verified by Palomar Comparator.
 alignment:
   namespace: KuperbergQuadrilateral
   statements:
-  - source: Explicit global 141/100 upper bound for Kuperberg's planar quadrilateral problem
-    lean: KuperbergQuadrilateral.kuperberg_quadrilateral_bound
-    module: Challenge
-    status: proved
-    note: >-
-      Every compact convex body K in EuclideanSpace R (Fin 2) with nonempty interior is contained
-      in convexHull R {v1, v2, v3, v4} of volume at most ENNReal.ofReal (141 / 100) * volume K.
-  - source: Explicit global 141/100 upper bound on R x R
-    lean: KuperbergQuadrilateral.kuperberg_quadrilateral_bound_prod
-    module: Challenge
-    status: proved
-    note: >-
-      Equivalent coordinate-space formulation for any IsPlanarConvexBody K in R x R.
-  - source: Strict separation from Fodor-Grundbacher (2026) constant
-    lean: KuperbergQuadrilateral.fodor_grundbacher_strictly_beaten
-    module: Challenge
-    status: proved
-    note: "Proves (141 / 100 : R) < (1 - 26 / 10^8) * Real.sqrt 2."
-  - source: Existential improvement over Fodor-Grundbacher (2026) Theorem 1.1
-    lean: KuperbergQuadrilateral.kuperberg_quadrilateral_beats_fodor_grundbacher
-    module: Challenge
-    status: proved
-    note: >-
-      Exhibits a uniform constant c < (1 - 2.6e-7) * sqrt(2) valid for every planar convex body K.
-  - source: Named wrapper for the explicit 141/100 upper bound
-    lean: KuperbergQuadrilateral.kuperbergQuadrilateral141Div100_proved
-    module: Challenge
-    status: proved
-    note: Proves CircumscribedQuadRatio (141 / 100).
-  - source: Named wrapper for beating Fodor-Grundbacher (2026)
-    lean: KuperbergQuadrilateral.kuperbergQuadrilateralBeatsFodorGrundbacher_proved
-    module: Challenge
-    status: proved
-    note: Proves exists c < (1 - 26 / 10^8) * Real.sqrt 2, CircumscribedQuadRatio c.
-acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
+    - source: "Explicit global 141/100 upper bound for Kuperberg's planar quadrilateral problem"
+      lean: "KuperbergQuadrilateral.kuperberg_quadrilateral_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Single Palomar Comparator-checked master theorem stated directly over Mathlib with zero
+        custom definitions: every compact convex set K in EuclideanSpace R (Fin 2) with nonempty
+        interior is contained in convexHull R {v1, v2, v3, v4} of Lebesgue measure at most
+        ENNReal.ofReal (141 / 100) * volume K. Additional supporting statements (the R x R
+        formulation kuperberg_quadrilateral_bound_prod, strict separation
+        141 / 100 < (1 - 26 / 10^8) * sqrt(2) in fodor_grundbacher_strictly_beaten, and the
+        existential/wrapper corollaries) remain proved in KuperbergQuadrilateral/MainBound.lean.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

@@ -36,6 +36,10 @@ namespace KuperbergQuadrilateral
 open MeasureTheory Set
 open scoped Pointwise
 
+/-- A planar convex body in `ℝ × ℝ`: convex, compact, with nonempty interior. -/
+def IsPlanarConvexBody (K : Set (ℝ × ℝ)) : Prop :=
+  Convex ℝ K ∧ IsCompact K ∧ (interior K).Nonempty
+
 /-- Invertible affine map `q ↦ p₀ + mkLin2 u v q` with `det2 u v ≠ 0`. -/
 structure Aff2 where
   p₀ : ℝ × ℝ

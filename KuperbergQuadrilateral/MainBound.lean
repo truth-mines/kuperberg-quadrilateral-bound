@@ -156,6 +156,25 @@ theorem kuperberg_quadrilateral_beats_fodor_grundbacher :
             ENNReal.ofReal c * volume K :=
   ⟨141 / 100, fodor_grundbacher_strictly_beaten, kuperberg_quadrilateral_bound⟩
 
+/-- Every planar convex body `K ⊆ EuclideanSpace ℝ (Fin 2)` admits a circumscribed quadrilateral
+(convex hull of at most four points) of area at most `c · volume K`. -/
+def CircumscribedQuadRatio (c : ℝ) : Prop :=
+  ∀ K : Set (EuclideanSpace ℝ (Fin 2)),
+    Convex ℝ K → IsCompact K → (interior K).Nonempty →
+    ∃ v₁ v₂ v₃ v₄ : EuclideanSpace ℝ (Fin 2),
+      K ⊆ convexHull ℝ ({v₁, v₂, v₃, v₄} : Set (EuclideanSpace ℝ (Fin 2))) ∧
+      volume (convexHull ℝ ({v₁, v₂, v₃, v₄} : Set (EuclideanSpace ℝ (Fin 2)))) ≤
+        ENNReal.ofReal c * volume K
+
+/-- Explicit `141 / 100` upper bound statement for Kuperberg's planar quadrilateral problem. -/
+def KuperbergQuadrilateral141Div100 : Prop :=
+  CircumscribedQuadRatio (141 / 100)
+
+/-- Existential strict improvement over Fodor and Grundbacher's (2026) `(1 - 2.6 × 10⁻⁷) √2`
+explicit upper bound. -/
+def KuperbergQuadrilateralBeatsFodorGrundbacher : Prop :=
+  ∃ c : ℝ, c < (1 - 26 / 10 ^ 8) * Real.sqrt 2 ∧ CircumscribedQuadRatio c
+
 /-- Proof of `KuperbergQuadrilateral141Div100` from `kuperberg_quadrilateral_bound`. -/
 theorem kuperbergQuadrilateral141Div100_proved : KuperbergQuadrilateral141Div100 :=
   kuperberg_quadrilateral_bound

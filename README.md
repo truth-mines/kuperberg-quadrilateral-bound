@@ -4,7 +4,7 @@ This repository contains a standalone Lean 4.35.0 proof that every planar convex
 
 $$\operatorname{Area}(Q) \le \frac{141}{100}\,\operatorname{Area}(K) = 1.41\,\operatorname{Area}(K).$$
 
-Lean 4 verifies every theorem without `sorry`, without `native_decide`, and using only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Kuperberg's conjectured sharp constant $3 / \sqrt{5} \approx 1.34164$ remains open.
+Lean 4 verifies every theorem without `sorry` outside `Challenge.lean`, without `native_decide`, and using only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Kuperberg's conjectured sharp constant $3 / \sqrt{5} \approx 1.34164$ remains open.
 
 ## Mathematical context
 
@@ -16,29 +16,32 @@ Lean 4 verifies every theorem without `sorry`, without `native_decide`, and usin
 
 The explicit bound $141 / 100 = 1.41$ widens the gap below $\sqrt{2}$ from $\sqrt{2} - (1 - 2.6 \times 10^{-7})\sqrt{2} \approx 3.68 \times 10^{-7}$ to $\sqrt{2} - 1.41 \approx 4.21 \times 10^{-3}$, increasing the gap below $\sqrt{2}$ by a factor exceeding $11{,}400$ ($\approx 11{,}459$).
 
-## Compared theorems
+## Compared master theorem
 
-`comparator.json` verifies six public theorems in `Challenge.lean` against `Solution.lean`:
+[`comparator.json`](comparator.json) verifies the single public master theorem in [`Challenge.lean`](Challenge.lean) (stated directly over Mathlib with zero custom definitions) against [`Solution.lean`](Solution.lean):
 
-1. `KuperbergQuadrilateral.kuperberg_quadrilateral_bound` — Every compact convex body `K ⊆ EuclideanSpace ℝ (Fin 2)` with nonempty interior is contained in `convexHull ℝ {v₁, v₂, v₃, v₄}` of Lebesgue measure at most `ENNReal.ofReal (141 / 100) * volume K`.
-2. `KuperbergQuadrilateral.kuperberg_quadrilateral_bound_prod` — Coordinate-space formulation on `ℝ × ℝ` for `IsPlanarConvexBody K`.
-3. `KuperbergQuadrilateral.fodor_grundbacher_strictly_beaten` — Exact real inequality `(141 / 100 : ℝ) < (1 - 26 / 10 ^ 8) * Real.sqrt 2`.
-4. `KuperbergQuadrilateral.kuperberg_quadrilateral_beats_fodor_grundbacher` — Existential global improvement: there exists `c < (1 - 26 / 10 ^ 8) * Real.sqrt 2` such that every planar convex body in `EuclideanSpace ℝ (Fin 2)` admits a circumscribed quadrilateral of area at most `ENNReal.ofReal c * volume K`.
-5. `KuperbergQuadrilateral.kuperbergQuadrilateral141Div100_proved` — Wrapper proving `CircumscribedQuadRatio (141 / 100)`.
-6. `KuperbergQuadrilateral.kuperbergQuadrilateralBeatsFodorGrundbacher_proved` — Wrapper proving `∃ c : ℝ, c < (1 - 26 / 10 ^ 8) * Real.sqrt 2 ∧ CircumscribedQuadRatio c`.
+- **`KuperbergQuadrilateral.kuperberg_quadrilateral_bound`** — Every compact convex body `K ⊆ EuclideanSpace ℝ (Fin 2)` with nonempty interior is contained in `convexHull ℝ {v₁, v₂, v₃, v₄}` of Lebesgue measure at most `ENNReal.ofReal (141 / 100) * volume K`.
+
+Additional supporting and corollary theorems remain proved and exported in [`KuperbergQuadrilateral/MainBound.lean`](KuperbergQuadrilateral/MainBound.lean):
+
+- `KuperbergQuadrilateral.kuperberg_quadrilateral_bound_prod` — Coordinate-space formulation on `ℝ × ℝ` for `IsPlanarConvexBody K`.
+- `KuperbergQuadrilateral.fodor_grundbacher_strictly_beaten` — Exact real inequality `(141 / 100 : ℝ) < (1 - 26 / 10 ^ 8) * Real.sqrt 2`.
+- `KuperbergQuadrilateral.kuperberg_quadrilateral_beats_fodor_grundbacher` — Existential global improvement: there exists `c < (1 - 26 / 10 ^ 8) * Real.sqrt 2` such that every planar convex body in `EuclideanSpace ℝ (Fin 2)` admits a circumscribed quadrilateral of area at most `ENNReal.ofReal c * volume K`.
+- `KuperbergQuadrilateral.kuperbergQuadrilateral141Div100_proved` — Wrapper proving `CircumscribedQuadRatio (141 / 100)`.
+- `KuperbergQuadrilateral.kuperbergQuadrilateralBeatsFodorGrundbacher_proved` — Wrapper proving `∃ c : ℝ, c < (1 - 26 / 10 ^ 8) * Real.sqrt 2 ∧ CircumscribedQuadRatio c`.
 
 ## Repository layout
 
 | File | Role |
 |---|---|
-| `Challenge.lean` | Minimal Mathlib-only definitions and `sorry`-stubbed statements of the 6 compared theorems |
-| `KuperbergQuadrilateral/ChallengeDefs.lean` | Byte-identical core definitions shared with `Solution` (zero `sorry`) |
+| `Challenge.lean` | Minimal Mathlib-only statement (zero custom definitions) of the single compared theorem `KuperbergQuadrilateral.kuperberg_quadrilateral_bound` |
+| `KuperbergQuadrilateral/ChallengeDefs.lean` | Byte-identical module header and namespace scaffold shared with `Challenge.lean` (zero `sorry`) |
 | `KuperbergQuadrilateral/PlanarArea.lean` | 2D Lebesgue measure formulas for rectangles, lines, triangles, and arbitrary 4-point hulls (`volume_quad_formula`), plus the measure-preserving equivalence `euc2EquivProd : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] ℝ × ℝ` |
-| `KuperbergQuadrilateral/MinQuadReduction.lean` | Compactness existence of a minimum-area circumscribed quadrilateral, edge-midpoint perturbation theorem, affine normalization to $[-1, 1]^2$ with quadrilateral area $8$, and the Cross Lemma |
+| `KuperbergQuadrilateral/MinQuadReduction.lean` | `IsPlanarConvexBody`, compactness existence of a minimum-area circumscribed quadrilateral, edge-midpoint perturbation theorem, affine normalization to $[-1, 1]^2$ with quadrilateral area $8$, and the Cross Lemma |
 | `KuperbergQuadrilateral/BoxAndTrapezoids.lean` | Oriented axis-aligned bounding box $[a_1, b_1] \times [a_2, b_2]$, five-piece base area bound, coupled NE/SE excess bound along $Y = y_E$, and four-trapezoid touchpoint inequalities |
 | `KuperbergQuadrilateral/AffineCert.lean` | Sound pure-kernel 5-variable fixed-point integer affine arithmetic (`IAF5`, scale $B = 2^{16}$) over a 1,188-leaf branch-and-bound certificate split into 26 `decide +kernel` subtrees |
 | `KuperbergQuadrilateral/CornerQuad.lean` | Explicit corner quadrilateral $Q_{\mathrm{SW1}}$, exact area identity, algebraic $y_E$-monotonicity, and contradiction with minimality (`normalized_body_absurd`) |
-| `KuperbergQuadrilateral/MainBound.lean` | Transport of the `141 / 100` bound to `EuclideanSpace ℝ (Fin 2)`, strict comparison with Fodor–Grundbacher, and proofs of all 6 headline theorems |
+| `KuperbergQuadrilateral/MainBound.lean` | Proof of the compared master theorem `kuperberg_quadrilateral_bound` on `EuclideanSpace ℝ (Fin 2)`, coordinate-space bound `kuperberg_quadrilateral_bound_prod`, strict comparison with Fodor–Grundbacher, and `CircumscribedQuadRatio` wrappers |
 | `Solution.lean` | Entry module re-exporting `KuperbergQuadrilateral` |
 | `PROOF.md` | Mathematical proof overview linked to Lean declarations |
 
@@ -62,4 +65,4 @@ lake comparator --paranoid --config comparator.json
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE) (Copyright (c) 2026 Toru Tanaka).
